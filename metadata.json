@@ -1,0 +1,6 @@
+{
+  "name": "The Kaapi Story",
+  "description": "An interactive 3D isometric puzzle diorama spanning 10 chapters from Hyderabad to Chennai. Carry the brass davara coffee across carved sandstone courtyards, pull kaapi levers, dodge auto-rickshaws, and slip past watchful Aunties before it cools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

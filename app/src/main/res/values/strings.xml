@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">The Kaapi Story</string>
+    <string name="graphics_error_message">Unable to load the 3D scene right now. Please tap retry to launch the game again.</string>
+    <string name="retry_button">Retry</string>
+</resources>

@@ -1,0 +1,390 @@
+/* Styles for:
+ * 1) Ultra-minimal native React About Level dialog (new-only short hints, zero vectors)
+ * 2) Docked slim action strip right above the steaming brass coffee tumbler HUD
+ * 3) Bottom-docked Tin Lid & Brass Sluice Valve swipe cards (no dimmed overlay)
+ */
+
+button[data-kaapi-action] {
+  pointer-events: auto !important;
+  min-height: 48px !important;
+  height: 48px !important;
+  max-width: min(86vw, 312px) !important;
+  margin-bottom: 10px !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(245, 208, 138, 0.72) !important;
+  background: linear-gradient(180deg, rgba(35, 23, 18, 0.92) 0%, rgba(22, 14, 11, 0.94) 100%) !important;
+  color: #fff9ee !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 244, 218, 0.14) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  letter-spacing: 0.2em !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+
+button[data-kaapi-action]:active {
+  transform: scale(0.96) !important;
+  border-color: rgba(255, 242, 214, 0.92) !important;
+  background: linear-gradient(180deg, rgba(52, 34, 25, 0.95) 0%, rgba(30, 19, 14, 0.96) 100%) !important;
+}
+
+div[data-kaapi-mini="lid"],
+div[data-kaapi-mini="valve"] {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: 108px !important;
+  transform: translateX(-50%) !important;
+  width: min(92vw, 356px) !important;
+  z-index: 25 !important;
+  pointer-events: auto !important;
+  border: 1px solid rgba(245, 208, 138, 0.56) !important;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  background: linear-gradient(180deg, rgba(30, 20, 15, 0.93) 0%, rgba(19, 12, 10, 0.95) 100%) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 244, 218, 0.12) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+div[data-kaapi-mini="lid"] button[aria-label="Close"],
+div[data-kaapi-mini="valve"] button[aria-label="Close"] {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+}
+
+/* ---------- Ultra-Minimal About Level Dialog ---------- */
+.kvg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 9, 8, 0.72);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: #f5f5f4;
+  box-sizing: border-box;
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+
+.kvg-sheet {
+  width: min(86vw, 312px);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(16, 15, 14, 0.94);
+  box-shadow: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.kvg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.kvg-title {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.kvg-close {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  margin: -10px -10px -10px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.kvg-close:active {
+  transform: scale(0.92);
+  color: #ffffff;
+}
+
+.kvg-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.kvg-row,
+.kvg-row--obstacles,
+.kvg-row--tools,
+.kvg-row--terrain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kvg-row:last-child {
+  border-bottom: 0;
+}
+
+.kvg-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kvg-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  line-height: 1.25;
+}
+
+.kvg-badge,
+.kvg-badge--obstacles,
+.kvg-badge--terrain {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.46);
+  white-space: nowrap;
+}
+
+.kvg-desc {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.kvg-empty {
+  margin: 12px 0;
+  font-size: 11.5px;
+  font-weight: 300;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.kvg-btn-primary {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.kvg-btn-primary:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Star Ratings Across All Levels ---------- */
+.kaapi-hud-par {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 208, 138, 0.88);
+  text-shadow: 0 1px 8px rgba(18, 10, 6, 0.82);
+}
+
+.kaapi-hud-stars {
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 208, 138, 0.92);
+  text-shadow: 0 1px 8px rgba(12, 8, 6, 0.9);
+  white-space: nowrap;
+}
+
+.kaapi-win-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.kaapi-star-on {
+  filter: drop-shadow(0 2px 8px rgba(245, 208, 138, 0.45));
+}
+
+.kaapi-star-target {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 208, 138, 0.86);
+}
+
+.kaapi-map-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #f5d08a;
+}
+
+.kaapi-cell-stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5px;
+  margin-top: 3px;
+  line-height: 1;
+}
+
+.kaapi-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid #ffe45e;
+  background: linear-gradient(135deg, #d95f18 0%, #ffa61a 100%);
+  color: #160e0b;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(255, 166, 26, 0.55);
+  animation: kaapiJumpPulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes kaapiJumpPulse {
+  from { transform: scale(1); box-shadow: 0 4px 14px rgba(255, 166, 26, 0.48); }
+  to { transform: scale(1.06); box-shadow: 0 6px 22px rgba(255, 228, 94, 0.78); }
+}
+
+.kvg-badge--tools {
+  color: #2ce6d2;
+}
+
+.kvg-badge--obstacles {
+  color: #ff6b57;
+}
+
+.kvg-badge--terrain {
+  color: #ffd000;
+}
+
+/* ---------- Bottom Power-Up Callout Banner ---------- */
+.kaapi-powerup-banner {
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  max-width: min(88vw, 326px);
+  margin-bottom: 8px;
+  padding: 7px 14px 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 240, 212, 0.24);
+  background: linear-gradient(180deg, rgba(28, 18, 14, 0.94) 0%, rgba(18, 11, 9, 0.96) 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 244, 218, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.kaapi-powerup-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.kaapi-powerup-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.kaapi-powerup-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff9ee;
+  line-height: 1.2;
+}
+
+.kaapi-powerup-desc {
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.32;
+  color: rgba(247, 231, 203, 0.9);
+}
+
+
